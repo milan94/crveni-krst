@@ -30,7 +30,7 @@ Pregled za slanje linka: GitHub Pages, https://milan94.github.io/crveni-krst/ (`
 
 ## Otvorena pitanja (TODO u kodu)
 
-- Provjeriti: iznos članarine, radno vrijeme, starosnu granicu za davaoce (stari tekst 18–60, prototip 18–65).
+- Provjeriti: iznos članarine, radno vrijeme.
 - dobrovoljno.ba trenutno ne odgovara; provjeriti tačnu adresu.
 - Prijave (krv, volonteri): kad se napravi MailerLite/Brevo forma, upisati njenu action adresu u `site.js` → `servisi`. Do tada forma otvara poruku e-pošte.
 - Instagram objave: napraviti besplatan Behold.so feed za @crvenikrst_banjaluka i upisati JSON adresu u `servisi.instagramFeed`. Objave se tada učitavaju same, bez ponovne izgradnje sajta.
