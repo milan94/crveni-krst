@@ -124,7 +124,7 @@ const punNaslov = naslov ? `${naslov} · ${site.imeDuze}` : `${site.imeDuze} · 
   .logo b { font-size: 18px; }
   .logo-slika { flex-shrink: 0; border-radius: 50%; }
   .logo > span > span { font-size: 14px; color: var(--tekst-3); }
-  .meni { display: flex; gap: 28px; font-weight: 500; font-size: 16px; }
+  .meni { display: flex; gap: 28px; font-weight: 500; font-size: 16px; white-space: nowrap; }
   .meni a, .meni-mob nav a:not(.btn) { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
   .meni a[aria-current] { border-bottom-color: var(--crvena); }
 
@@ -135,7 +135,7 @@ const punNaslov = naslov ? `${naslov} · ${site.imeDuze}` : `${site.imeDuze} · 
   .meni-mob nav a:not(.btn) { padding: 12px 0; font-size: 18px; border-bottom: 1px solid var(--linija); }
   .meni-mob nav .btn { margin-top: 12px; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1120px) {
     .meni, .sakrij-mob { display: none; }
     .meni-mob { display: block; }
   }

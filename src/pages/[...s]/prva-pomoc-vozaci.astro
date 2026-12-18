@@ -1,0 +1,44 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../components/ZaglavljeStrane.astro";
+import Kontakt from "../../components/Kontakt.astro";
+import { site } from "../../data/site.js";
+import { pisma } from "../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+// Подаци са упутства за уплатницу (провјерено 2026-12-18).
+const vozaci = { telefon: '051 498-156', telefonLink: '+38751498156', iznos: '82,00 КМ', racun: '551-001-00000130-27' };
+---
+<Layout naslov="Прва помоћ за возаче" opis="Обука у пружању прве помоћи за будуће возаче у Црвеном крсту Бања Лука: пријава, упутство за уплатницу и контакт.">
+  <ZaglavljeStrane naslov="Прва помоћ за возаче" uvod={`Обука у пружању прве помоћи за будуће возаче. Цијена обуке је ${vozaci.iznos}.`} />
+  <div class="wrap sadrzaj">
+    <div class="tekst">
+      <h2>Како се пријавити</h2>
+      <ol class="koraci">
+        <li>Уплатите <b>{vozaci.iznos}</b> у било којој банци или пошти, по упутству испод.</li>
+        <li>Један овјерени примјерак уплатнице донесите у Црвени крст, {site.adresa}, сваког радног дана од <b>13 до 16 часова</b>.</li>
+      </ol>
+      <p>За информације позовите <a href={`tel:${vozaci.telefonLink}`}><b>{vozaci.telefon}</b></a>.</p>
+
+      <div class="okvir">
+        <h2 style="margin-top:0">Упутство за попуњавање уплатнице</h2>
+        <dl class="uplatnica">
+          <dt>Уплатио је</dt><dd>Име и презиме кандидата, име једног родитеља, адреса, мјесто рођења, контакт телефон и категорија за коју се полаже</dd>
+          <dt>Сврха дознаке</dt><dd>Обука у пружању прве помоћи за будуће возаче</dd>
+          <dt>Прималац</dt><dd>Градска организација Црвеног крста Бања Лука</dd>
+          <dt>Рачун примаоца</dt><dd class="broj">{vozaci.racun}</dd>
+          <dt>Износ</dt><dd class="broj">{vozaci.iznos}</dd>
+        </dl>
+      </div>
+    </div>
+    <Kontakt naslov="Имате питања о обуци?" tekst="Позовите нас радним даном и рећи ћемо вам све о обуци и пријави." telefon={vozaci.telefon} telefonLink={vozaci.telefonLink} />
+  </div>
+</Layout>
+<style>
+  .koraci { padding-left: 1.4em; }
+  .koraci li { margin-bottom: 10px; }
+  .uplatnica { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 16px 0 0; }
+  .uplatnica dt { color: var(--tekst-3); }
+  .uplatnica dd { margin: 0; font-weight: 600; }
+  .uplatnica .broj { font-size: 19px; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) { .uplatnica { grid-template-columns: 1fr; gap: 2px; } .uplatnica dd { margin-bottom: 10px; } }
+</style>

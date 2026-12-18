@@ -34,6 +34,7 @@ export const site = {
 
 export const meni = [
   { naziv: 'Области', href: '/oblasti' },
+  { naziv: 'Прва помоћ за возаче', href: '/prva-pomoc-vozaci' },
   { naziv: 'Желим помоћи', href: '/zelim-pomoci' },
   { naziv: 'Ко смо', href: '/ko-smo' },
   { naziv: 'Вијести', href: '/vijesti' },

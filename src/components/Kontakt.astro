@@ -1,7 +1,7 @@
 ---
 // Кратак контакт блок за дно унутрашњих страна.
 import { site } from '../data/site.js';
-const { naslov = 'Јавите нам се', tekst = 'Позовите нас или дођите у просторије Црвеног крста радним даном.' } = Astro.props;
+const { naslov = 'Јавите нам се', tekst = 'Позовите нас или дођите у просторије Црвеног крста радним даном.', telefon = site.telefon, telefonLink = site.telefonLink } = Astro.props;
 ---
 <div class="okvir kontakt-blok">
   <div>
@@ -9,7 +9,7 @@ const { naslov = 'Јавите нам се', tekst = 'Позовите нас и
     <p class="sivo">{tekst}</p>
   </div>
   <div class="kontakt-dugmad">
-    <a class="btn btn-crvena" href={`tel:${site.telefonLink}`}>Позови {site.telefon}</a>
+    <a class="btn btn-crvena" href={`tel:${telefonLink}`}>Позови {telefon}</a>
     <a class="btn btn-okvir" href={`mailto:${site.email}`}>Пиши нам</a>
   </div>
 </div>

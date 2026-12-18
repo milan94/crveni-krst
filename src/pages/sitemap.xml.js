@@ -1,5 +1,5 @@
 // Мапа сајта за претраживаче: све стране на оба писма.
-const strane = ['/', '/oblasti', '/zelim-pomoci', '/zelim-pomoci/daj-krv', '/zelim-pomoci/volonter', '/zelim-pomoci/doniraj', '/zelim-pomoci/clanstvo', '/zelim-pomoci/firme', '/ko-smo', '/ko-smo/sta-radimo', '/ko-smo/istorijat', '/ko-smo/organizacija', '/vijesti', '/kontakt'];
+const strane = ['/', '/oblasti', '/prva-pomoc-vozaci', '/zelim-pomoci', '/zelim-pomoci/daj-krv', '/zelim-pomoci/volonter', '/zelim-pomoci/doniraj', '/zelim-pomoci/clanstvo', '/zelim-pomoci/firme', '/ko-smo', '/ko-smo/sta-radimo', '/ko-smo/istorijat', '/ko-smo/organizacija', '/vijesti', '/kontakt'];
 export function GET({ site }) {
   const url = (p) => new URL(p, site).href;
   const lat = (p) => (p === '/' ? '/lat/' : '/lat' + p);
