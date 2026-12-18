@@ -8,8 +8,11 @@ import { site, meni, linkovi } from '../data/site.js';
 const { naslov, opis = 'Црвени крст Града Бања Лука: давање крви, волонтирање, социјална помоћ и прва помоћ. Ту смо за Бању Луку од 1912.' } = Astro.props;
 
 const lat = Astro.params.s === 'lat';
-// Путања без /lat, да бисмо направили линк на друго писмо
-const put = Astro.url.pathname.replace(/^\/lat(?=\/|$)/, '') || '/';
+// Префикс кад сајт није у коријену (преглед на GitHub Pages), иначе празно
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p) => new URL(base + p, Astro.site);
+// Путања без префикса и без /lat, да бисмо направили линк на друго писмо
+const put = Astro.url.pathname.slice(base.length).replace(/^\/lat(?=\/|$)/, '') || '/';
 const putPismo = /^\/404/.test(put) ? '/' : put;
 const cirHref = putPismo;
 const latHref = putPismo === '/' ? '/lat/' : '/lat' + putPismo;
@@ -26,12 +29,14 @@ const punNaslov = naslov ? `${naslov} · ${site.imeDuze}` : `${site.imeDuze} · 
   <meta name="description" content={opis} />
   <meta property="og:title" content={punNaslov} />
   <meta property="og:description" content={opis} />
-  <meta property="og:image" content={new URL('/img/nedjelja-crvenog-krsta.jpg', Astro.site)} />
+  <meta property="og:image" content={abs('/img/nedjelja-crvenog-krsta.jpg')} />
   <meta property="og:locale" content="sr_RS" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  {base && <meta name="robots" content="noindex" />}
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-  <link rel="alternate" hreflang="sr-Cyrl" href={new URL(cirHref, Astro.site)} data-pismo />
-  <link rel="alternate" hreflang="sr-Latn" href={new URL(latHref, Astro.site)} data-pismo />
+  <link rel="alternate" hreflang="sr-Cyrl" href={abs(cirHref)} data-pismo />
+  <link rel="alternate" hreflang="sr-Latn" href={abs(latHref)} data-pismo />
 </head>
 <body>
   <a class="skip" href="#glavno">Прескочи на садржај</a>
@@ -122,6 +127,7 @@ const punNaslov = naslov ? `${naslov} · ${site.imeDuze}` : `${site.imeDuze} · 
   .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .logo > span { display: flex; flex-direction: column; line-height: 1.15; }
   .logo b { font-size: 18px; }
+  .logo-slika { flex-shrink: 0; border-radius: 50%; }
   .logo > span > span { font-size: 14px; color: var(--tekst-3); }
   .meni { display: flex; gap: 28px; font-weight: 500; font-size: 16px; }
   .meni a, .meni-mob nav a:not(.btn) { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
