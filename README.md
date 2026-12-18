@@ -18,7 +18,6 @@ npm run build    # gotov sajt u dist/
 | Adresa, telefon, račun, članarina, društvene mreže | `src/data/site.js` |
 | Brojke „u godini“ (sekcija se ne prikazuje dok su `null`) | `src/data/statistika.json` |
 | Donatori (logo u `public/img/donatori/`) | `src/data/donatori.json` |
-| Dokumenti (PDF u `public/dokumenti/`) | `src/data/dokumenti.json` |
 | Fotografije | `public/img/` |
 
 Tekstovi strana su u `src/pages/[...s]/`. Folder `[...s]` znači da se svaka strana gradi dva puta: ćirilica i latinica.

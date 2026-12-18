@@ -39,7 +39,7 @@ export function htmlToLatin(html) {
       if (/^<(script|style)/i.test(part)) return part;
       if (part.startsWith('<')) {
         let tag = part.replace(ATTRS, (_, name, val) => ` ${name}="${toLatin(val)}"`);
-        if (!tag.includes('data-pismo')) tag = tag.replace(/\shref="\/(?!lat\/|lat"|_astro|img\/|dokumenti\/|favicon|apple-touch-icon)([^"]*)"/g, ' href="/lat/$1"');
+        if (!tag.includes('data-pismo')) tag = tag.replace(/\shref="\/(?!lat\/|lat"|_astro|img\/|favicon|apple-touch-icon)([^"]*)"/g, ' href="/lat/$1"');
         tag = tag.replace(/<html([^>]*)lang="sr-Cyrl"/, '<html$1lang="sr-Latn"');
         return tag;
       }

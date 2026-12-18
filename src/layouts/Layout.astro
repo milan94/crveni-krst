@@ -43,7 +43,7 @@ const punNaslov = naslov ? `${naslov} · ${site.imeDuze}` : `${site.imeDuze} · 
 
   <div class="traka">
     <div class="wrap traka-in">
-      <span><a href={`tel:${site.telefonLink}`}>{site.telefon}</a><span class="sakrij-mob"> · {site.adresa}, Бања Лука</span></span>
+      <span>Телефон: <a href={`tel:${site.telefonLink}`}>{site.telefon}</a><span class="sakrij-mob"> · {site.adresa}, Бања Лука</span></span>
       <span class="pismo" aria-label="Писмо">
         <a href={cirHref} data-pismo aria-current={lat ? undefined : 'true'} lang="sr-Cyrl">ЋИР</a>
         <a href={latHref} data-pismo aria-current={lat ? 'true' : undefined} lang="sr-Latn">LAT</a>
