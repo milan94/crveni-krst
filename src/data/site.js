@@ -12,7 +12,7 @@ export const site = {
   radnoVrijeme: 'Пон–пет 8–16 ч', // TODO: провјерити радно вријеме
   racun: {
     banka: 'UniCredit Bank',
-    broj: '5510010000013027', // TODO: провјерити да ли је рачун и даље активан
+    broj: '5510010000013027',
     svrha: 'Донација Црвеном крсту',
   },
   clanarina: { mladi: '1 КМ', odrasli: '2 КМ' }, // TODO: провјерити износе
