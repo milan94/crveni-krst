@@ -64,7 +64,7 @@ p { margin: 0 0 1em; }
 .zaglavlje-strane { background: var(--pozadina-2); padding: 56px 0 48px; }
 .zaglavlje-strane h1 { font-size: clamp(34px, 5vw, 48px); font-weight: 800; }
 .zaglavlje-strane p { margin: 14px 0 0; max-width: 680px; font-size: 19px; color: var(--tekst-2); }
-.sadrzaj { padding: 56px 0 24px; }
+.sadrzaj { padding-top: 56px; padding-bottom: 24px; }
 .sadrzaj h2 { font-size: 28px; margin: 48px 0 16px; }
 .sadrzaj h2:first-child { margin-top: 0; }
 .sadrzaj h3 { font-size: 20px; margin: 28px 0 8px; }
@@ -72,6 +72,7 @@ p { margin: 0 0 1em; }
 .sadrzaj li { margin-bottom: 6px; }
 .okvir { background: var(--pozadina-2); border-radius: 20px; padding: 32px; margin: 32px 0; }
 .okvir > :last-child { margin-bottom: 0; }
+@media (max-width: 760px) { .okvir { padding: 24px 20px; border-radius: 16px; } }
 .mrvice { font-size: 14px; margin-bottom: 14px; color: var(--tekst-3); }
 .mrvice a { color: var(--tekst-3); }
 
