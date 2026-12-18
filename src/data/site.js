@@ -10,7 +10,6 @@ export const site = {
   telefonLink: '+38751301065',
   email: 'info@crvenikrstbanjaluka.org',
   radnoVrijeme: 'Пон–пет 8–16 ч', // TODO: провјерити радно вријеме
-  hitna: '124',
   racun: {
     banka: 'UniCredit Bank',
     broj: '5510010000013027', // TODO: провјерити да ли је рачун и даље активан
@@ -34,17 +33,10 @@ export const site = {
 };
 
 export const meni = [
-  { naziv: 'Требам помоћ', href: '/trebam-pomoc' },
+  { naziv: 'Области', href: '/oblasti' },
   { naziv: 'Желим помоћи', href: '/zelim-pomoci' },
   { naziv: 'Ко смо', href: '/ko-smo' },
   { naziv: 'Вијести', href: '/vijesti' },
   { naziv: 'Контакт', href: '/kontakt' },
 ];
 
-export const linkovi = [
-  { naziv: 'Црвени крст Републике Српске', href: 'https://crvenikrstrs.org' },
-  { naziv: 'Друштво Црвеног крста/крижа БиХ', href: 'https://rcsbh.org' },
-  { naziv: 'Међународна федерација (IFRC)', href: 'https://www.ifrc.org' },
-  { naziv: 'Међународни комитет Црвеног крста (ICRC)', href: 'https://www.icrc.org' },
-  { naziv: 'Град Бања Лука', href: 'https://www.banjaluka.rs.ba' },
-];

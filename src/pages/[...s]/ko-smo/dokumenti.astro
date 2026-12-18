@@ -8,8 +8,8 @@ export function getStaticPaths() { return pisma(); }
 const mrvice = [{ naziv: "Ко смо", href: "/ko-smo" }];
 import dokumenti from '../../../data/dokumenti.json';
 ---
-<Layout naslov="Документи" opis="Закони, Статут, планови рада и извјештаји о раду Црвеног крста Бања Лука.">
-  <ZaglavljeStrane naslov="Документи" uvod="Закони и акта по којима радимо, те планови и извјештаји о раду." mrvice={mrvice} />
+<Layout naslov="Документи" opis="Закони по којима дјелује Црвени крст Бања Лука.">
+  <ZaglavljeStrane naslov="Документи" uvod="Закони по којима радимо." mrvice={mrvice} />
   <div class="wrap sadrzaj">
     <div class="tekst">
       {dokumenti.grupe.map((g) => (

@@ -3,7 +3,7 @@ import '@fontsource-variable/inter/wght.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import PrijavaForma from '../components/PrijavaForma.astro';
-import { site, meni, linkovi } from '../data/site.js';
+import { site, meni } from '../data/site.js';
 
 const { naslov, opis = 'Црвени крст Града Бања Лука: давање крви, волонтирање, социјална помоћ и прва помоћ. Ту смо за Бању Луку од 1912.' } = Astro.props;
 
@@ -43,7 +43,7 @@ const punNaslov = naslov ? `${naslov} · ${site.imeDuze}` : `${site.imeDuze} · 
 
   <div class="traka">
     <div class="wrap traka-in">
-      <span>Хитна помоћ: <a href={`tel:${site.hitna}`}>{site.hitna}</a><span class="sakrij-mob"> · {site.adresa}, Бања Лука</span> · <a href={`tel:${site.telefonLink}`}>{site.telefon}</a></span>
+      <span><a href={`tel:${site.telefonLink}`}>{site.telefon}</a><span class="sakrij-mob"> · {site.adresa}, Бања Лука</span></span>
       <span class="pismo" aria-label="Писмо">
         <a href={cirHref} data-pismo aria-current={lat ? undefined : 'true'} lang="sr-Cyrl">ЋИР</a>
         <a href={latHref} data-pismo aria-current={lat ? 'true' : undefined} lang="sr-Latn">LAT</a>
@@ -101,14 +101,9 @@ const punNaslov = naslov ? `${naslov} · ${site.imeDuze}` : `${site.imeDuze} · 
       <div>
         <PrijavaForma vrsta="krv" naslov="Обавјештења о акцијама крви" dugme="Пријави се" />
       </div>
-      <div>
-        <b class="podnozje-naslov">Корисни линкови</b>
-        {linkovi.map((l) => <><a href={l.href} rel="noopener">{l.naziv}</a><br /></>)}
-      </div>
     </div>
     <div class="wrap podnozje-dno">
       <span>© {godina} {site.imeDuze}</span>
-      <span>Дио <a href="https://crvenikrstrs.org" rel="noopener">Црвеног крста Републике Српске</a></span>
     </div>
   </footer>
 </body>
