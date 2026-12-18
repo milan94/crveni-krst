@@ -27,6 +27,8 @@ Tekstovi strana su u `src/pages/[...s]/`. Folder `[...s]` znači da se svaka str
 
 Preporuka: Cloudflare Pages (besplatno). Poveži Git repozitorijum, build komanda `npm run build`, izlazni folder `dist`. Svaki push na glavnu granu objavljuje sajt za minut. Domen crvenikrstbanjaluka.org se usmjeri na Cloudflare Pages.
 
+Pregled za slanje linka: GitHub Pages, https://milan94.github.io/crveni-krst/ (`.github/workflows/pages.yml`, objavljuje se na svaki push na `main`). Ta verzija se gradi sa `BASE=/crveni-krst`, ima `noindex` i ne smeta pravom domenu.
+
 ## Otvorena pitanja (TODO u kodu)
 
 - Provjeriti: žiro račun, iznos članarine, radno vrijeme, starosnu granicu za davaoce (stari tekst 18–60, prototip 18–65).
