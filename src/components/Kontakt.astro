@@ -1,0 +1,22 @@
+---
+// Кратак контакт блок за дно унутрашњих страна.
+import { site } from '../data/site.js';
+const { naslov = 'Јавите нам се', tekst = 'Позовите нас или дођите у просторије Црвеног крста радним даном.' } = Astro.props;
+---
+<div class="okvir kontakt-blok">
+  <div>
+    <h2>{naslov}</h2>
+    <p class="sivo">{tekst}</p>
+  </div>
+  <div class="kontakt-dugmad">
+    <a class="btn btn-crvena" href={`tel:${site.telefonLink}`}>Позови {site.telefon}</a>
+    <a class="btn btn-okvir" href={`mailto:${site.email}`}>Пиши нам</a>
+  </div>
+</div>
+<style>
+  .kontakt-blok { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .kontakt-blok > div:first-child { flex: 1 1 360px; }
+  .kontakt-blok h2 { margin: 0 0 8px !important; font-size: 24px !important; }
+  .kontakt-blok p { margin: 0; }
+  .kontakt-dugmad { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

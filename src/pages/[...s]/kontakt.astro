@@ -1,0 +1,43 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../components/ZaglavljeStrane.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../data/site.js";
+import { pisma } from "../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Crveni krst, Mladena Stojanovića, Banja Luka')}`;
+const stavke = [
+  { ikona: 'pin', naslov: 'Адреса', tekst: `${site.adresa}, ${site.grad}`, href: mapa, cta: 'Отвори на мапи' },
+  { ikona: 'telefon', naslov: 'Телефон', tekst: site.telefon, href: `tel:${site.telefonLink}`, cta: 'Позови' },
+  { ikona: 'mail', naslov: 'Е-пошта', tekst: site.email, href: `mailto:${site.email}`, cta: 'Пиши нам' },
+  { ikona: 'sat', naslov: 'Радно вријеме', tekst: site.radnoVrijeme },
+];
+---
+<Layout naslov="Контакт" opis="Адреса, телефон, е-пошта и радно вријеме Црвеног крста Бања Лука.">
+  <ZaglavljeStrane naslov="Контакт" uvod="Дођите, позовите или нам пишите. Радо ћемо помоћи или вас упутити коме да се обратите." />
+  <div class="wrap sadrzaj">
+    <div class="kontakti">
+      {stavke.map((s) => (
+        <div class="card kt">
+          <span class="ikona"><Icon ime={s.ikona} color="#C81E16" /></span>
+          <h2>{s.naslov}</h2>
+          <p>{s.tekst}</p>
+          {s.href && <a class="strelica" href={s.href} rel="noopener">{s.cta}</a>}
+        </div>
+      ))}
+    </div>
+    <div class="okvir">
+      <h2>У хитним случајевима</h2>
+      <p>Хитна помоћ <a href="tel:124"><b>124</b></a> · Ватрогасци <a href="tel:123"><b>123</b></a> · Полиција <a href="tel:122"><b>122</b></a> · Цивилна заштита <a href="tel:121"><b>121</b></a></p>
+    </div>
+    <h2>Друштвене мреже</h2>
+    <p><a href={site.drustvene.facebook} rel="noopener">Facebook</a> · <a href={site.drustvene.instagram} rel="noopener">Instagram</a></p>
+  </div>
+</Layout>
+<style>
+  .kontakti { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .kt { padding: 26px; display: flex; flex-direction: column; gap: 8px; }
+  .kt h2 { font-size: 18px !important; margin: 6px 0 0 !important; }
+  .kt p { margin: 0; flex-grow: 1; overflow-wrap: anywhere; }
+  .ikona { width: 48px; height: 48px; border-radius: 12px; background: var(--crvena-svijetla); display: flex; align-items: center; justify-content: center; }
+</style>

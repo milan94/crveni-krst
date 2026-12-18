@@ -1,0 +1,22 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../../components/ZaglavljeStrane.astro";
+import Kartice from "../../../components/Kartice.astro";
+import Kontakt from "../../../components/Kontakt.astro";
+import { site } from "../../../data/site.js";
+import { pisma } from "../../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+const stavke = [
+  { ikona: 'krv', naslov: 'Дај крв', tekst: 'Термини акција давања крви и ко може бити давалац.', href: '/zelim-pomoci/daj-krv', cta: 'Термини и услови' },
+  { ikona: 'srce', naslov: 'Постани волонтер', tekst: 'Помози у акцијама, Јавној кухињи, подјели помоћи или обуци прве помоћи.', href: '/zelim-pomoci/volonter', cta: 'Пријави се' },
+  { ikona: 'poklon', naslov: 'Донирај', tekst: 'Новац на жиро рачун или роба: одјећа, обућа, намјештај, играчке.', href: '/zelim-pomoci/doniraj', cta: 'Начини донирања' },
+  { ikona: 'ljudi', naslov: 'Постани члан', tekst: `Годишња чланарина је ${site.clanarina.mladi} за младе и ${site.clanarina.odrasli} за одрасле.`, href: '/zelim-pomoci/clanstvo', cta: 'Како постати члан' },
+  { ikona: 'firma', naslov: 'За фирме', tekst: 'Донације, спонзорства и корпоративно волонтирање.', href: '/zelim-pomoci/firme', cta: 'Сарадња' },
+];
+---
+<Layout naslov="Желим помоћи" opis="Дај крв, постани волонтер, донирај или постани члан Црвеног крста Бања Лука.">
+  <ZaglavljeStrane naslov="Желим помоћи" uvod="Сваки облик помоћи иде директно људима у Бањој Луци. Изабери шта ти највише одговара." />
+  <div class="wrap sadrzaj">
+    <Kartice stavke={stavke} />
+  </div>
+</Layout>

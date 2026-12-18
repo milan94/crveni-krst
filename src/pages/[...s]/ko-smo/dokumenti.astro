@@ -1,0 +1,35 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../../components/ZaglavljeStrane.astro";
+import Kartice from "../../../components/Kartice.astro";
+import { site } from "../../../data/site.js";
+import { pisma } from "../../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+const mrvice = [{ naziv: "Ко смо", href: "/ko-smo" }];
+import dokumenti from '../../../data/dokumenti.json';
+---
+<Layout naslov="Документи" opis="Закони, Статут, планови рада и извјештаји о раду Црвеног крста Бања Лука.">
+  <ZaglavljeStrane naslov="Документи" uvod="Закони и акта по којима радимо, те планови и извјештаји о раду." mrvice={mrvice} />
+  <div class="wrap sadrzaj">
+    <div class="tekst">
+      {dokumenti.grupe.map((g) => (
+        <>
+          <h2>{g.naziv}</h2>
+          {g.stavke.length > 0 ? (
+            <ul class="dok">
+              {g.stavke.map((d) => (
+                <li>{d.fajl ? <a href={d.fajl}>{d.naziv}</a> : <span>{d.naziv} <span class="sivo">(ускоро)</span></span>}</li>
+              ))}
+            </ul>
+          ) : <p class="sivo">Документи ће ускоро бити објављени.</p>}
+        </>
+      ))}
+    </div>
+  </div>
+</Layout>
+<style>
+  .dok { list-style: none; padding: 0 !important; }
+  .dok li { padding: 14px 0; border-bottom: 1px solid var(--linija); margin: 0 !important; }
+  .dok a { font-weight: 600; }
+  .dok a::after { content: ' (PDF)'; font-weight: 400; color: var(--tekst-3); font-size: 14px; }
+</style>

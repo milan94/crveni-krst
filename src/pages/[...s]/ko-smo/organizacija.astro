@@ -1,0 +1,56 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../../components/ZaglavljeStrane.astro";
+import Kartice from "../../../components/Kartice.astro";
+import { site } from "../../../data/site.js";
+import { pisma } from "../../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+const mrvice = [{ naziv: "Ко смо", href: "/ko-smo" }];
+const komisije = [
+  'Комисија за организацију, развој, кадрове и признања',
+  'Комисија за подмладак и омладину',
+  'Комисија за здравствену дјелатност',
+  'Комисија за добровољно давалаштво крви',
+  'Комисија за социјално-хуманитарну дјелатност',
+  'Комисија за информативну и пропагандно-издавачку дјелатност',
+  'Комисија за Службу тражења',
+];
+---
+<Layout naslov="Организација" opis="Како је организован Црвени крст Бања Лука: Скупштина, Градски одбор, комисије, стручна служба и мјесне организације.">
+  <ZaglavljeStrane naslov="Организација" uvod="Црвени крст Бања Лука чине органи, комисије, стручна служба и мрежа мјесних и основних организација." mrvice={mrvice} />
+  <div class="wrap sadrzaj">
+    <div class="sema" role="list">
+      <div class="cvor glavni" role="listitem"><b>Скупштина</b><span>делегати мјесних организација</span></div>
+      <div class="linija" aria-hidden="true"></div>
+      <div class="cvor glavni" role="listitem"><b>Градски одбор</b><span>11 чланова, предсједник</span></div>
+      <div class="linija" aria-hidden="true"></div>
+      <div class="red" role="listitem">
+        <div class="cvor"><b>7 комисија</b><span>помоћна тијела одбора</span></div>
+        <div class="cvor"><b>Стручна служба</b><span>запослени</span></div>
+      </div>
+      <div class="linija" aria-hidden="true"></div>
+      <div class="cvor" role="listitem"><b>Мјесне и основне организације</b><span>волонтери и активисти</span></div>
+    </div>
+
+    <div class="tekst">
+      <h2>Скупштина</h2>
+      <p>Највиши орган, који чине делегати мјесних организација Црвеног крста. Састаје се најмање једном годишње и усваја годишњи план и програм рада, извјештаје о раду, извјештај Надзорног одбора, финансијски план и финансијски извјештај.</p>
+      <h2>Градски одбор</h2>
+      <p>Чини га 11 чланова изабраних међу најактивнијим представницима мјесних организација, школа и других институција. Одбором руководи предсједник Црвеног крста Бања Лука, који је уједно и предсједник Скупштине.</p>
+      <h2>Комисије</h2>
+      <p>Помоћна тијела Градског одбора, формирана по најважнијим областима рада. Праве планове и извјештаје, предлажу иницијативе и формирају радне групе. Чине их најистакнутији активисти, сарадници, просвјетни и медицински радници и млади.</p>
+      <ul>{komisije.map((k) => <li>{k}</li>)}</ul>
+      <h2>Стручна служба</h2>
+      <p>Запослени у Градској организацији обављају административно-техничке, финансијске, оперативне и организационе послове и брину да рад свих органа, мјесних и основних организација буде стручан и правовремен.</p>
+    </div>
+  </div>
+</Layout>
+<style>
+  .sema { display: flex; flex-direction: column; align-items: center; margin: 0 0 48px; }
+  .cvor { background: #fff; border: 1.5px solid var(--linija); border-radius: 14px; padding: 16px 24px; text-align: center; display: flex; flex-direction: column; min-width: 260px; }
+  .cvor span { font-size: 14px; color: var(--tekst-3); }
+  .glavni { border-color: var(--crvena); }
+  .linija { width: 2px; height: 28px; background: var(--crvena); }
+  .red { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+  @media (max-width: 600px) { .cvor { min-width: 0; width: 100%; } .red { width: 100%; } }
+</style>

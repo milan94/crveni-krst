@@ -1,0 +1,70 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../../components/ZaglavljeStrane.astro";
+import Kontakt from "../../../components/Kontakt.astro";
+import { site } from "../../../data/site.js";
+import { pisma } from "../../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+const mrvice = [{ naziv: "Желим помоћи", href: "/zelim-pomoci" }];
+---
+<Layout naslov="Донирај" opis="Донирајте Црвеном крсту Бања Лука: уплата на жиро рачун, донација робе или учешће у хуманитарним акцијама.">
+  <ZaglavljeStrane naslov="Донирај" uvod="Све што донирате иде људима у Бањој Луци којима је помоћ потребна." mrvice={mrvice} />
+  <div class="wrap sadrzaj">
+    <div class="donacije">
+      <div class="card don">
+        <h2>Уплата на жиро рачун</h2>
+        <dl>
+          <dt>Прималац</dt><dd>{site.imeDuze}</dd>
+          <dt>Банка</dt><dd>{site.racun.banka}</dd>
+          <dt>Број рачуна</dt><dd class="racun">{site.racun.broj}</dd>
+          <dt>Сврха</dt><dd>{site.racun.svrha}</dd>
+        </dl>
+        <button type="button" class="btn btn-tamna kopiraj" data-racun={site.racun.broj}>Копирај број рачуна</button>
+        <p class="sivo mala">Можете донирати опште или намјенски (нпр. „за Јавну кухињу“), уз назнаку у сврси уплате.</p>
+      </div>
+      <div class="card don">
+        <h2>Донација робе</h2>
+        <p>Сваким радним даном можете донијети очувану или нову:</p>
+        <ul>
+          <li>одјећу и обућу</li>
+          <li>кућне потрепштине</li>
+          <li>играчке</li>
+          <li>употребљив намјештај</li>
+        </ul>
+        <p class="sivo">Робу прослијеђујемо социјално угроженим суграђанима. За намјештај и веће количине нас прво позовите.</p>
+        <p><b>{site.adresa}</b>, {site.radnoVrijeme}</p>
+      </div>
+    </div>
+    <div class="tekst">
+      <h2>Акције помоћи на dobrovoljno.ba</h2>
+      <p>За појединце и породице у тешкој ситуацији покрећемо намјенске акције на порталу <a href={site.dobrovoljno} rel="noopener">dobrovoljno.ba</a>, гдје се види колико је прикупљено и колико још недостаје.</p>
+      <h2>Активизам</h2>
+      <p>Повремено организујемо хуманитарне сабирне акције и упућујемо апеле путем медија. Помозите и тако што ћете подијелити наше апеле и анимирати пријатеље да учине исто.</p>
+    </div>
+    <Kontakt />
+  </div>
+</Layout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.kopiraj').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.racun ?? '');
+        const t = b.textContent;
+        b.textContent = '✓';
+        setTimeout(() => (b.textContent = t), 1500);
+      } catch {}
+    });
+  });
+</script>
+
+<style>
+  .donacije { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; margin-bottom: 24px; }
+  .don { padding: 32px; }
+  .don h2 { margin-top: 0 !important; font-size: 24px !important; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 0 0 20px; }
+  dt { color: var(--tekst-3); }
+  dd { margin: 0; font-weight: 600; }
+  .racun { font-size: 20px; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+  .mala { font-size: 14px; margin-top: 14px; }
+</style>

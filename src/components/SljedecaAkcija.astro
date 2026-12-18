@@ -1,0 +1,46 @@
+---
+import { terminiKrvi } from '../lib/krv.js';
+import { site } from '../data/site.js';
+import PrijavaForma from './PrijavaForma.astro';
+const termini = terminiKrvi();
+---
+<div class="krv">
+  <div class="krv-tekst">
+    <p class="nadnaslov">Сљедећа акција давања крви</p>
+    {termini.map((t, i) => (
+      <div class="termin" data-datum={t.datum} hidden={i > 0}>
+        <h2>{t.datumTekst}<br />{t.od}–{t.do} · {t.mjesto}</h2>
+        {t.napomena && <p class="sivo">{t.napomena}</p>}
+      </div>
+    ))}
+    <div class="termin-nema" hidden={termini.length > 0}>
+      <h2>Нови термин ускоро</h2>
+      <p class="sivo">Термине објављујемо и на <a href={site.drustvene.facebook}>Facebook страници</a>.</p>
+    </div>
+    <p class="sivo">Крв може дати свака здрава особа од 18 до 65 година, тежа од 50 kg. <a href="/zelim-pomoci/daj-krv" class="strelica">Сви услови</a></p>
+  </div>
+  <div class="krv-prijava">
+    <PrijavaForma vrsta="krv" naslov="Јави ми за сљедећу акцију" opis="Шаљемо само обавјештења о акцијама давања крви. Одјава једним кликом." />
+  </div>
+</div>
+
+<script>
+  // Сакриј термине који су прошли (страница се не гради сваки дан).
+  const danas = new Date().toISOString().slice(0, 10);
+  const termini = [...document.querySelectorAll<HTMLElement>('.termin')];
+  const buduci = termini.filter((t) => (t.dataset.datum ?? '') >= danas);
+  termini.forEach((t) => (t.hidden = t !== buduci[0]));
+  const nema = document.querySelector<HTMLElement>('.termin-nema');
+  if (nema) nema.hidden = buduci.length > 0;
+</script>
+
+<style>
+  .krv { background: var(--pozadina-2); border-radius: 20px; padding: 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .krv-tekst { flex: 1 1 420px; min-width: 0; }
+  .krv-tekst h2 { font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 16px; }
+  .krv-tekst h2::first-letter { text-transform: uppercase; }
+  .krv-prijava { flex: 1 1 280px; }
+  .krv-prijava p { margin-bottom: 10px; }
+  .mala { font-size: 14px; margin-top: 10px; }
+  @media (max-width: 760px) { .krv { padding: 28px 22px; } }
+</style>

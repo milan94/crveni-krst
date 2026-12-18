@@ -1,0 +1,66 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../../components/ZaglavljeStrane.astro";
+import Kontakt from "../../../components/Kontakt.astro";
+import { site } from "../../../data/site.js";
+import { pisma } from "../../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+const mrvice = [{ naziv: "Желим помоћи", href: "/zelim-pomoci" }];
+import PrijavaForma from '../../../components/PrijavaForma.astro';
+import { terminiKrvi } from '../../../lib/krv.js';
+const termini = terminiKrvi();
+---
+<Layout naslov="Дај крв" opis="Термини акција добровољног давања крви у Бањој Луци и услови за даваоце.">
+  <ZaglavljeStrane naslov="Дај крв" uvod="Добровољно давање крви је једно од најхуманијих дјела: једна донација може спасити до три живота." mrvice={mrvice} />
+  <div class="wrap sadrzaj">
+    <h2>Термини акција</h2>
+    {termini.length > 0 ? (
+      <ul class="termini">
+        {termini.map((t) => (
+          <li class="card termin-red" data-datum={t.datum}>
+            <span class="t-datum">{t.datumTekst}</span>
+            <span>{t.od}–{t.do}</span>
+            <span><b>{t.mjesto}</b>{t.napomena && <><br /><span class="sivo">{t.napomena}</span></>}</span>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="sivo">Нови термини ће ускоро бити објављени. Пратите нашу <a href={site.drustvene.facebook}>Facebook страницу</a>.</p>
+    )}
+    <div class="okvir" style="max-width:640px"><PrijavaForma vrsta="krv" naslov="Јави ми за сљедећу акцију" opis="Шаљемо само обавјештења о акцијама давања крви." /></div>
+
+    <div class="tekst">
+      <h2>Ко може дати крв</h2>
+      <ul>
+        <li>здраве особе од 18 до 65 година</li>
+        <li>тјелесне тежине најмање 50 kg</li>
+        <li>мушкарци сваких 3 мјесеца, жене сваких 4 мјесеца</li>
+      </ul>
+      <p class="sivo">Коначну одлуку о томе да ли можете дати крв доноси љекар на самој акцији, након кратког прегледа.</p>
+
+      <h3>Прије давања крви</h3>
+      <ul>
+        <li>лагано доручкујте и попијте довољно течности</li>
+        <li>не долазите наташте и избјегавајте масну храну</li>
+        <li>понесите личну карту</li>
+      </ul>
+
+      <h2>Актив добровољних давалаца</h2>
+      <p>Дођите у Црвени крст и пријавите се у наш Актив добровољних давалаца крви. Јавићемо вам када је сљедећа акција и када је крв ваше групе најпотребнија.</p>
+    </div>
+    <Kontakt />
+  </div>
+</Layout>
+
+<script>
+  const danas = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>('.termin-red').forEach((r) => { if ((r.dataset.datum ?? '') < danas) r.remove(); });
+</script>
+
+<style>
+  .termini { list-style: none; padding: 0 !important; display: flex; flex-direction: column; gap: 12px; margin: 0 0 24px !important; }
+  .termin-red { display: grid; grid-template-columns: minmax(220px, 1.2fr) 140px 2fr; gap: 16px; padding: 20px 24px; align-items: center; margin: 0 !important; }
+  .t-datum { font-weight: 700; }
+  .t-datum::first-letter { text-transform: uppercase; }
+  @media (max-width: 700px) { .termin-red { grid-template-columns: 1fr; gap: 4px; } }
+</style>

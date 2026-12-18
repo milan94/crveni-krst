@@ -1,0 +1,10 @@
+{
+  "_uputstvo": "Бројке за секцију 'Прошле године у Бањој Луци'. Док је vrijednost null, секција се не приказује.",
+  "godina": 2026,
+  "stavke": [
+    { "vrijednost": null, "opis": "волонтера" },
+    { "vrijednost": null, "opis": "добровољних давалаца крви" },
+    { "vrijednost": null, "opis": "подијељених пакета помоћи" },
+    { "vrijednost": null, "opis": "полазника курса прве помоћи" }
+  ]
+}

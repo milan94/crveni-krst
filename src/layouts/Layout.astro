@@ -1,0 +1,148 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import PrijavaForma from '../components/PrijavaForma.astro';
+import { site, meni, linkovi } from '../data/site.js';
+
+const { naslov, opis = 'Црвени крст Града Бања Лука: давање крви, волонтирање, социјална помоћ и прва помоћ. Ту смо за Бању Луку од 1912.' } = Astro.props;
+
+const lat = Astro.params.s === 'lat';
+// Путања без /lat, да бисмо направили линк на друго писмо
+const put = Astro.url.pathname.replace(/^\/lat(?=\/|$)/, '') || '/';
+const putPismo = /^\/404/.test(put) ? '/' : put;
+const cirHref = putPismo;
+const latHref = putPismo === '/' ? '/lat/' : '/lat' + putPismo;
+const aktivan = (href) => put === href || put.startsWith(href + '/');
+const godina = new Date().getFullYear();
+const punNaslov = naslov ? `${naslov} · ${site.imeDuze}` : `${site.imeDuze} · Ту смо за Бању Луку од 1912.`;
+---
+<!doctype html>
+<html lang="sr-Cyrl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{punNaslov}</title>
+  <meta name="description" content={opis} />
+  <meta property="og:title" content={punNaslov} />
+  <meta property="og:description" content={opis} />
+  <meta property="og:image" content={new URL('/img/nedjelja-crvenog-krsta.jpg', Astro.site)} />
+  <meta property="og:locale" content="sr_RS" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="alternate" hreflang="sr-Cyrl" href={new URL(cirHref, Astro.site)} data-pismo />
+  <link rel="alternate" hreflang="sr-Latn" href={new URL(latHref, Astro.site)} data-pismo />
+</head>
+<body>
+  <a class="skip" href="#glavno">Прескочи на садржај</a>
+
+  <div class="traka">
+    <div class="wrap traka-in">
+      <span>Хитна помоћ: <a href={`tel:${site.hitna}`}>{site.hitna}</a><span class="sakrij-mob"> · {site.adresa}, Бања Лука</span> · <a href={`tel:${site.telefonLink}`}>{site.telefon}</a></span>
+      <span class="pismo" aria-label="Писмо">
+        <a href={cirHref} data-pismo aria-current={lat ? undefined : 'true'} lang="sr-Cyrl">ЋИР</a>
+        <a href={latHref} data-pismo aria-current={lat ? 'true' : undefined} lang="sr-Latn">LAT</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="zaglavlje">
+    <div class="wrap zaglavlje-in">
+      <a href="/" class="logo">
+        <Logo />
+        <span><b>{site.ime}</b><span>{site.podnaslov}</span></span>
+      </a>
+      <details class="meni-mob">
+        <summary aria-label="Мени">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+          Мени
+        </summary>
+        <nav aria-label="Главни мени (мобилни)">
+          {meni.map((m) => <a href={m.href} aria-current={aktivan(m.href) ? 'page' : undefined}>{m.naziv}</a>)}
+          <a href="/zelim-pomoci/doniraj" class="btn btn-crvena">Донирај</a>
+        </nav>
+      </details>
+      <nav class="meni" aria-label="Главни мени">
+        {meni.map((m) => <a href={m.href} aria-current={aktivan(m.href) ? 'page' : undefined}>{m.naziv}</a>)}
+      </nav>
+      <a href="/zelim-pomoci/doniraj" class="btn btn-crvena sakrij-mob">Донирај</a>
+    </div>
+  </header>
+
+  <main id="glavno">
+    <slot />
+  </main>
+
+  <footer class="podnozje">
+    <div class="wrap podnozje-grid">
+      <div>
+        <b class="podnozje-naslov">Донације на рачун</b>
+        {site.racun.banka}<br />
+        <span class="racun">{site.racun.broj}</span><br />
+        <span class="sivo">Сврха: {site.racun.svrha}</span>
+      </div>
+      <div>
+        <b class="podnozje-naslov">Контакт</b>
+        {site.adresa}<br />{site.grad}<br />
+        <a href={`tel:${site.telefonLink}`}>{site.telefon}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        {site.radnoVrijeme}
+      </div>
+      <div>
+        <b class="podnozje-naslov">Пратите нас</b>
+        <a href={site.drustvene.facebook} rel="noopener">Facebook</a><br />
+        <a href={site.drustvene.instagram} rel="noopener">Instagram</a>
+      </div>
+      <div>
+        <PrijavaForma vrsta="krv" naslov="Обавјештења о акцијама крви" dugme="Пријави се" />
+      </div>
+      <div>
+        <b class="podnozje-naslov">Корисни линкови</b>
+        {linkovi.map((l) => <><a href={l.href} rel="noopener">{l.naziv}</a><br /></>)}
+      </div>
+    </div>
+    <div class="wrap podnozje-dno">
+      <span>© {godina} {site.imeDuze}</span>
+      <span>Дио <a href="https://crvenikrstrs.org" rel="noopener">Црвеног крста Републике Српске</a></span>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+  .traka { background: var(--tekst); color: #fff; font-size: 14px; }
+  .traka a { color: #fff; }
+  .traka-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+  .pismo { display: flex; gap: 4px; }
+  .pismo a { color: #c9cdd2; text-decoration: none; padding: 2px 8px; border-radius: 6px; }
+  .pismo a[aria-current] { color: #fff; font-weight: 700; background: rgba(255,255,255,.12); }
+
+  .zaglavlje { border-bottom: 1px solid var(--linija); background: #fff; position: sticky; top: 0; z-index: 20; }
+  .zaglavlje-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo > span { display: flex; flex-direction: column; line-height: 1.15; }
+  .logo b { font-size: 18px; }
+  .logo > span > span { font-size: 14px; color: var(--tekst-3); }
+  .meni { display: flex; gap: 28px; font-weight: 500; font-size: 16px; }
+  .meni a, .meni-mob nav a:not(.btn) { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+  .meni a[aria-current] { border-bottom-color: var(--crvena); }
+
+  .meni-mob { display: none; }
+  .meni-mob summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-weight: 600; }
+  .meni-mob summary::-webkit-details-marker { display: none; }
+  .meni-mob nav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--linija); padding: 8px 18px 20px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 12px 24px rgba(0,0,0,.08); }
+  .meni-mob nav a:not(.btn) { padding: 12px 0; font-size: 18px; border-bottom: 1px solid var(--linija); }
+  .meni-mob nav .btn { margin-top: 12px; }
+
+  @media (max-width: 900px) {
+    .meni, .sakrij-mob { display: none; }
+    .meni-mob { display: block; }
+  }
+
+  .podnozje { margin-top: 104px; background: var(--pozadina-2); border-top: 4px solid var(--crvena); font-size: 15px; line-height: 1.8; }
+  .podnozje-grid { padding-top: 56px; padding-bottom: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .podnozje-naslov { display: block; font-size: 17px; margin-bottom: 4px; }
+  .racun { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: .02em; }
+  .podnozje-dno { padding-bottom: 28px; color: var(--tekst-3); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .podnozje-dno a { color: var(--tekst-3); }
+</style>

@@ -1,0 +1,26 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../../components/ZaglavljeStrane.astro";
+import Kontakt from "../../../components/Kontakt.astro";
+import { site } from "../../../data/site.js";
+import { pisma } from "../../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+const mrvice = [{ naziv: "Желим помоћи", href: "/zelim-pomoci" }];
+---
+<Layout naslov="За фирме" opis="Сарадња фирми са Црвеним крстом Бања Лука: донације, спонзорства и корпоративно волонтирање.">
+  <ZaglavljeStrane naslov="За фирме" uvod="Фирме и организације из Бање Луке могу помоћи новцем, робом или временом својих запослених." mrvice={mrvice} />
+  <div class="wrap sadrzaj">
+    <div class="tekst">
+      <h2>Како можете помоћи</h2>
+      <ul>
+        <li><b>Новчана донација</b> општа или за одређени програм (Јавна кухиња, помоћ у кући, акције давања крви)</li>
+        <li><b>Донација робе</b>: храна, хигијена, одјећа, намјештај</li>
+        <li><b>Акција давања крви у фирми</b>: организујемо акцију у вашим просторијама</li>
+        <li><b>Корпоративно волонтирање</b>: ваш тим један дан помаже у подјели помоћи или Јавној кухињи</li>
+        <li><b>Обука прве помоћи</b> за запослене</li>
+      </ul>
+      <p>Фирме које помажу наш рад, уз њихову сагласност, наводимо на почетној страни сајта.</p>
+    </div>
+    <Kontakt naslov="Договоримо сарадњу" tekst="Јавите нам се и заједно ћемо наћи облик помоћи који одговара вашој фирми." />
+  </div>
+</Layout>

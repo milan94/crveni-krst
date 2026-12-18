@@ -1,0 +1,58 @@
+---
+// Пријава е-поштом. Ако је у site.js упуњена адреса сервиса (MailerLite/Brevo),
+// формулар шаље тамо. Ако није, отвара се порука е-поште са попуњеним подацима.
+import { site } from '../data/site.js';
+const { vrsta = 'krv', naslov, opis, dugme = 'Пријави ме', tamno = false } = Astro.props;
+const action = vrsta === 'krv' ? site.servisi.prijavaKrv : site.servisi.prijavaVolonter;
+const tema = vrsta === 'krv' ? 'Пријава: обавјештења о акцијама давања крви' : 'Пријава за волонтера';
+const id = `prijava-${vrsta}-${Math.random().toString(36).slice(2, 7)}`;
+---
+<form class:list={['prijava', { tamno }]} method="post" action={action || undefined} data-mail={site.email} data-tema={tema} data-vrsta={vrsta}>
+  {naslov && <label for={`${id}-email`} class="p-naslov">{naslov}</label>}
+  {vrsta === 'volonter' && (
+    <>
+      <label for={`${id}-ime`} class="p-oznaka">Име и презиме</label>
+      <input id={`${id}-ime`} name="name" type="text" autocomplete="name" required />
+      <label for={`${id}-tel`} class="p-oznaka">Телефон (није обавезно)</label>
+      <input id={`${id}-tel`} name="phone" type="tel" autocomplete="tel" />
+      <label for={`${id}-email`} class="p-oznaka">Е-пошта</label>
+    </>
+  )}
+  <div class="p-red">
+    <input id={`${id}-email`} name="email" type="email" autocomplete="email" required placeholder="vas@email.com" aria-label={naslov ? undefined : 'Е-пошта'} />
+    <button type="submit" class="btn btn-crvena">{dugme}</button>
+  </div>
+  {opis && <p class="p-opis">{opis}</p>}
+  <p class="p-hvala" role="status" hidden>Хвала! Отвориће се порука е-поште, само је пошаљите.</p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.prijava').forEach((f) => {
+    if (f.getAttribute('action')) return; // ради прави сервис
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      const linije = [
+        f.dataset.vrsta === 'krv' ? 'Желим да ми јављате када је сљедећа акција давања крви.' : 'Желим да волонтирам у Црвеном крсту.',
+        '',
+        d.get('name') ? `Име: ${d.get('name')}` : '',
+        d.get('phone') ? `Телефон: ${d.get('phone')}` : '',
+        `Е-пошта: ${d.get('email')}`,
+      ].filter((l, i) => l || i === 1);
+      location.href = `mailto:${f.dataset.mail}?subject=${encodeURIComponent(f.dataset.tema ?? '')}&body=${encodeURIComponent(linije.join('\n'))}`;
+      const h = f.querySelector<HTMLElement>('.p-hvala');
+      if (h) h.hidden = false;
+    });
+  });
+</script>
+
+<style>
+  .prijava { display: flex; flex-direction: column; gap: 8px; }
+  .p-naslov { font-weight: 700; font-size: 17px; }
+  .p-oznaka { font-weight: 600; font-size: 15px; margin-top: 4px; }
+  .prijava input { min-height: 48px; border: 1px solid #c9c2bb; border-radius: 999px; padding: 0 20px; font: inherit; font-size: 16px; background: #fff; width: 100%; }
+  .p-red { display: flex; flex-wrap: wrap; gap: 10px; }
+  .p-red input { flex: 1 1 220px; width: auto; }
+  .p-opis, .p-hvala { font-size: 14px; color: var(--tekst-3); margin: 2px 0 0; }
+  .p-hvala { color: #1e7b3c; font-weight: 600; }
+</style>

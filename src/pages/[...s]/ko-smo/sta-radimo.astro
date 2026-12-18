@@ -1,0 +1,44 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../../components/ZaglavljeStrane.astro";
+import Kartice from "../../../components/Kartice.astro";
+import { site } from "../../../data/site.js";
+import { pisma } from "../../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+const mrvice = [{ naziv: "Ко смо", href: "/ko-smo" }];
+const oblasti = [
+  { naslov: 'Социјално-хуманитарна дјелатност', stavke: ['Кућна њега и помоћ у кући', 'Јавна кухиња', 'Хуманитарне акције и подјела помоћи'], href: '/trebam-pomoc' },
+  { naslov: 'Здравствена дјелатност', stavke: ['Добровољно давалаштво крви', 'Здравствено просвјећивање', 'Обуке прве помоћи'], href: '/zelim-pomoci/daj-krv' },
+  { naslov: 'Служба тражења', stavke: ['Тражење несталих особа', 'Обнављање прекинутих породичних веза'], href: '/trebam-pomoc#trazenje' },
+  { naslov: 'Подмладак и Омладина', stavke: ['Рад са дјецом у основним школама', 'Омладински клуб и млади волонтери'], href: '/zelim-pomoci/volonter' },
+  { naslov: 'Дјеловање у несрећама', stavke: ['Помоћ у поплавама, пожарима и другим несрећама', 'Обуке и вјежбе спасавања'], href: '/trebam-pomoc#nesrece' },
+  { naslov: 'Ширење знања', stavke: ['О Покрету Црвеног крста', 'О међународном хуманитарном праву', 'Издавачко-информативна дјелатност'], href: '/ko-smo/istorijat' },
+];
+---
+<Layout naslov="Шта радимо" opis="Области рада Црвеног крста Бања Лука: социјална помоћ, давање крви, прва помоћ, Служба тражења, млади, несреће.">
+  <ZaglavljeStrane naslov="Шта радимо" uvod="Наше активности су бројне и прилагођене потребама заједнице: у миру тежиште је на социјалном и здравственом раду, а у несрећама на хитној помоћи становништву." mrvice={mrvice} />
+  <div class="wrap sadrzaj">
+    <div class="grid-3">
+      {oblasti.map((o) => (
+        <a class="card oblast" href={o.href}>
+          <h2 class="o-naslov">{o.naslov}</h2>
+          <ul>{o.stavke.map((s) => <li>{s}</li>)}</ul>
+          <span class="strelica">Више</span>
+        </a>
+      ))}
+    </div>
+    <div class="tekst">
+      <h2>У рату и несрећама</h2>
+      <p>Током ратних сукоба и елементарних несрећа улога Црвеног крста је пресудна: прикупљамо и дијелимо хуманитарну помоћ, помажемо у привременом смјештају и снабдијевању водом, водимо евиденцију и трагамо за несталима, обнављамо прекинуте породичне везе и штитимо људско достојанство.</p>
+      <h2>Међународна сарадња</h2>
+      <p>Као дио Међународног покрета Црвеног крста и Црвеног полумјесеца сарађујемо са друштвима Црвеног крста из региона и свијета.</p>
+    </div>
+  </div>
+</Layout>
+<style>
+  .oblast { padding: 26px; display: flex; flex-direction: column; text-decoration: none; }
+  .o-naslov { font-size: 20px !important; margin: 0 0 10px !important; }
+  .oblast ul { flex-grow: 1; color: var(--tekst-2); font-size: 16px; }
+  .oblast:hover { color: inherit; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.1); }
+  .tekst { margin-top: 24px; }
+</style>

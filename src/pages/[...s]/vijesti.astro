@@ -1,0 +1,15 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../components/ZaglavljeStrane.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../data/site.js";
+import { pisma } from "../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+import DrustveneMreze from '../../components/DrustveneMreze.astro';
+---
+<Layout naslov="Вијести" opis="Најновије вијести и акције Црвеног крста Бања Лука са Facebook-а и Instagram-а.">
+  <ZaglavljeStrane naslov="Вијести" uvod="Вијести, најаве акција и фотографије редовно објављујемо на Facebook-у и Instagram-у. Запратите нас да ништа не пропустите." />
+  <div class="wrap sadrzaj">
+    <DrustveneMreze />
+  </div>
+</Layout>

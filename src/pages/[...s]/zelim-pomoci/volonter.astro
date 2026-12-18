@@ -1,0 +1,39 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../../components/ZaglavljeStrane.astro";
+import Kontakt from "../../../components/Kontakt.astro";
+import { site } from "../../../data/site.js";
+import { pisma } from "../../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+const mrvice = [{ naziv: "Желим помоћи", href: "/zelim-pomoci" }];
+import PrijavaForma from "../../../components/PrijavaForma.astro";
+---
+<Layout naslov="Постани волонтер" opis="Волонтирај у Црвеном крсту Бања Лука: акције, Јавна кухиња, подјела помоћи, прва помоћ, рад са младима.">
+  <ZaglavljeStrane naslov="Постани волонтер" uvod="Сви наши програми живе од волонтера. Пријави се и јавићемо ти када нам затреба помоћ. Не мораш бити члан." mrvice={mrvice} />
+  <div class="wrap sadrzaj">
+    <div class="okvir" style="margin-top:0">
+      <h2>Пријава</h2>
+      <p class="sivo">Остави податке и јавићемо ти се када нам затреба помоћ.</p>
+      <div style="max-width:560px"><PrijavaForma vrsta="volonter" dugme="Пријави се" /></div>
+    </div>
+    <div class="tekst">
+      <h2>Гдје можеш помоћи</h2>
+      <ul>
+        <li>акције давања крви и хуманитарне сабирне акције</li>
+        <li>подјела хуманитарне помоћи и рад у Јавној кухињи</li>
+        <li>посјете старијима у оквиру помоћи у кући</li>
+        <li>обуке прве помоћи и дјеловање у несрећама</li>
+        <li>рад са Подмлатком и Омладином Црвеног крста</li>
+      </ul>
+
+      <h2>Према годинама</h2>
+      <h3>Млађи од 15 година</h3>
+      <p>Јави се у Подмладак Црвеног крста у својој основној школи, који води један од наставника.</p>
+      <h3>Од 15 до 30 година</h3>
+      <p>Укључи се у рад Црвеног крста у својој средњој школи или на факултету, или се пријави директно нама.</p>
+      <h3>Старији од 30 година</h3>
+      <p>Пријави се у мјесну организацију Црвеног крста у свом насељу или директно у Градску организацију.</p>
+    </div>
+    <Kontakt />
+  </div>
+</Layout>

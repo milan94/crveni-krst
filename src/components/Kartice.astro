@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+// stavke: [{ ikona, naslov, tekst, href, cta }]
+const { stavke, nivo = 2 } = Astro.props;
+const H = `h${nivo}`;
+---
+<div class="grid-3 kartice-lista">
+  {stavke.map((s) => (
+    <a class="card kartica" href={s.href}>
+      {s.ikona && <span class="ikona"><Icon ime={s.ikona} color="#C81E16" /></span>}
+      <H class="k-naslov">{s.naslov}</H>
+      <p class="sivo">{s.tekst}</p>
+      {s.cta && <span class="strelica">{s.cta}</span>}
+    </a>
+  ))}
+</div>
+<style>
+  .kartice-lista { margin: 8px 0 24px; }
+  .kartica { padding: 26px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; transition: transform .15s; }
+  .kartica:hover { transform: translateY(-2px); color: inherit; }
+  @media (prefers-reduced-motion: reduce) { .kartica { transition: none; } .kartica:hover { transform: none; } }
+  .k-naslov { font-size: 20px !important; margin: 0 !important; }
+  .kartica p { margin: 0; flex-grow: 1; font-size: 16px; }
+  .ikona { width: 48px; height: 48px; border-radius: 12px; background: var(--crvena-svijetla); display: flex; align-items: center; justify-content: center; }
+</style>

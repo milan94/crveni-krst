@@ -1,0 +1,31 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ZaglavljeStrane from "../../../components/ZaglavljeStrane.astro";
+import Kontakt from "../../../components/Kontakt.astro";
+import { site } from "../../../data/site.js";
+import { pisma } from "../../../lib/pisma.js";
+export function getStaticPaths() { return pisma(); }
+const mrvice = [{ naziv: "Желим помоћи", href: "/zelim-pomoci" }];
+---
+<Layout naslov="Постани члан" opis="Како постати члан Црвеног крста Бања Лука и колико износи чланарина.">
+  <ZaglavljeStrane naslov="Постани члан" uvod="Сваки грађанин може постати члан Црвеног крста плаћањем симболичне годишње чланарине." mrvice={mrvice} />
+  <div class="wrap sadrzaj">
+    <div class="clanarina">
+      <div class="card"><span class="iznos">{site.clanarina.mladi}</span><span>годишња чланарина за младе</span></div>
+      <div class="card"><span class="iznos">{site.clanarina.odrasli}</span><span>годишња чланарина за одрасле</span></div>
+    </div>
+    <div class="tekst">
+      <h2>Како платити чланарину</h2>
+      <p>Чланарина се може платити појединачно или колективно: у школама, предузећима, мјесним организацијама Црвеног крста или директно у Градској организацији.</p>
+      <h2>Зашто постати члан</h2>
+      <p>Чланарина је један од извора из којих финансирамо рад, а чланство је и први корак ка активном учешћу: члан може бирати и бити биран у органе Црвеног крста, учествовати у акцијама и обукама.</p>
+      <p>Желиш и да помажеш? <a href="/zelim-pomoci/volonter">Постани волонтер</a>.</p>
+    </div>
+    <Kontakt />
+  </div>
+</Layout>
+<style>
+  .clanarina { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 16px; max-width: 760px; }
+  .clanarina .card { padding: 28px; display: flex; flex-direction: column; gap: 4px; }
+  .iznos { font-size: 44px; font-weight: 800; color: var(--crvena); line-height: 1.1; }
+</style>

@@ -1,0 +1,64 @@
+---
+// Вијести се објављују на Instagram-у и Facebook-у.
+// Ако је у site.js упуњен Behold.so фид (servisi.instagramFeed), посљедње Instagram објаве
+// се учитавају у прегледачу при сваком отварању стране, без поновне изградње сајта.
+// Без фида се приказују само линкови на мреже.
+import { site } from '../data/site.js';
+const { broj = 6 } = Astro.props;
+const feed = site.servisi.instagramFeed;
+---
+{feed && (
+  <div class="objave" data-feed={feed} data-broj={broj} aria-live="polite">
+    {Array.from({ length: broj }).map(() => <div class="objava skelet" aria-hidden="true"></div>)}
+  </div>
+)}
+<div class="mreze-linkovi">
+  <a class="card mreza" href={site.drustvene.facebook} rel="noopener">
+    <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
+    <span><b>Пратите нас на Facebook-у</b><span class="sivo">Вијести, најаве акција и фотографије</span></span>
+    <span class="strelica" aria-hidden="true"></span>
+  </a>
+  <a class="card mreza" href={site.drustvene.instagram} rel="noopener">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C13584" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#C13584"/></svg>
+    <span><b>Пратите нас на Instagram-у</b><span class="sivo">@crvenikrst_banjaluka</span></span>
+    <span class="strelica" aria-hidden="true"></span>
+  </a>
+</div>
+
+<script>
+  type Post = { permalink: string; caption?: string; timestamp?: string; mediaType?: string; mediaUrl?: string; thumbnailUrl?: string; prunedCaption?: string; sizes?: { medium?: { mediaUrl?: string } } };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
+  const datum = new Intl.DateTimeFormat(document.documentElement.lang === 'sr-Latn' ? 'sr-Latn' : 'sr-Cyrl', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  document.querySelectorAll<HTMLElement>('.objave[data-feed]').forEach(async (box) => {
+    try {
+      const r = await fetch(box.dataset.feed!);
+      const data = await r.json();
+      const posts: Post[] = (Array.isArray(data) ? data : data.posts ?? []).slice(0, Number(box.dataset.broj) || 6);
+      if (!posts.length) throw new Error('prazno');
+      box.innerHTML = posts.map((p) => {
+        const slika = p.sizes?.medium?.mediaUrl || (p.mediaType === 'VIDEO' ? p.thumbnailUrl : p.mediaUrl) || '';
+        const tekst = (p.prunedCaption || p.caption || '').split('\n')[0].slice(0, 140);
+        return `<a class="objava" href="${esc(p.permalink)}" rel="noopener">
+          ${slika ? `<img src="${esc(slika)}" alt="" loading="lazy">` : ''}
+          <span class="o-tekst">${p.timestamp ? `<span class="o-datum">${datum.format(new Date(p.timestamp))}</span>` : ''}${esc(tekst)}</span>
+        </a>`;
+      }).join('');
+    } catch {
+      box.remove(); // остају само линкови на мреже
+    }
+  });
+</script>
+
+<style>
+  .objave { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 20px; margin-bottom: 24px; }
+  .objave :global(.objava) { display: flex; flex-direction: column; gap: 10px; text-decoration: none; }
+  .objave :global(.objava img) { aspect-ratio: 1; object-fit: cover; border-radius: 14px; width: 100%; background: var(--slika); }
+  .objave :global(.o-tekst) { font-weight: 600; line-height: 1.4; }
+  .objave :global(.o-datum) { display: block; font-size: 13px; font-weight: 600; color: var(--crvena-tamna); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .skelet { aspect-ratio: 1; border-radius: 14px; background: var(--slika); }
+  .mreze-linkovi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+  .mreza { display: flex; gap: 16px; align-items: center; padding: 24px; text-decoration: none; }
+  .mreza > span:nth-child(2) { display: flex; flex-direction: column; line-height: 1.4; flex: 1; }
+  .mreza:hover { color: inherit; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.1); }
+</style>

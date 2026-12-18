@@ -1,0 +1,15 @@
+---
+const { naslov, uvod, mrvice = [] } = Astro.props;
+---
+<section class="zaglavlje-strane">
+  <div class="wrap">
+    {mrvice.length > 0 && (
+      <nav class="mrvice" aria-label="Путања">
+        <a href="/">Почетна</a>
+        {mrvice.map((m) => <> › <a href={m.href}>{m.naziv}</a></>)}
+      </nav>
+    )}
+    <h1>{naslov}</h1>
+    {uvod && <p>{uvod}</p>}
+  </div>
+</section>

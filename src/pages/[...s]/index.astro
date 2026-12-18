@@ -1,0 +1,168 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import SljedecaAkcija from '../../components/SljedecaAkcija.astro';
+import DrustveneMreze from '../../components/DrustveneMreze.astro';
+import { site } from '../../data/site.js';
+import statistika from '../../data/statistika.json';
+import donatori from '../../data/donatori.json';
+import { terminiKrvi } from '../../lib/krv.js';
+import { pisma } from '../../lib/pisma.js';
+
+export function getStaticPaths() {
+  return pisma();
+}
+
+const sljedeci = terminiKrvi()[0];
+const stavke = statistika.stavke.filter((s) => s.vrijednost !== null);
+
+const akcije = [
+  { ikona: 'krv', naslov: 'Дај крв', tekst: 'Једна донација може спасити до три живота. Погледај када је сљедећа акција и ко може дати крв.', cta: 'Календар акција', href: '/zelim-pomoci/daj-krv' },
+  { ikona: 'srce', naslov: 'Постани волонтер', tekst: 'Пријави се и јавићемо ти када нам затреба помоћ. Не мораш бити члан да би помогао.', cta: 'Пријави се', href: '/zelim-pomoci/volonter' },
+  { ikona: 'poklon', naslov: 'Донирај', tekst: 'Новцем на жиро рачун или робом: одјећа, обућа, намјештај, играчке. Све иде људима у Бањој Луци.', cta: 'Начини донирања', href: '/zelim-pomoci/doniraj' },
+];
+---
+<Layout>
+  <section class="hero">
+    <img src="/img/nedjelja-crvenog-krsta.jpg" alt="Волонтерке Црвеног крста на штанду на Тргу Крајине током Недјеље Црвеног крста" width="1148" height="595" fetchpriority="high" />
+    <div class="hero-sjena"></div>
+    <div class="wrap hero-tekst">
+      {sljedeci && <p class="hero-nad">Акција давања крви · {sljedeci.datumTekst}</p>}
+      <h1>Ту смо за Бању Луку од {site.osnovan}.</h1>
+      <p class="hero-uvod">Помажемо старима, породицама у потреби и свима погођенима несрећом. Кроз наше акције прошле су генерације Бањалучана.</p>
+      <div class="dugmad">
+        <a href="/zelim-pomoci/daj-krv" class="btn btn-crvena">{sljedeci ? 'Дај крв на сљедећој акцији' : 'Постани давалац крви'}</a>
+        <a href="/zelim-pomoci/volonter" class="btn btn-bijela">Постани волонтер</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap kartice">
+    <div class="grid-3">
+      {akcije.map((a) => (
+        <div class="card akcija">
+          <div class="ikona"><Icon ime={a.ikona} color="#C81E16" /></div>
+          <h2>{a.naslov}</h2>
+          <p class="sivo">{a.tekst}</p>
+          <a href={a.href} class="strelica">{a.cta}</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap blok">
+    <SljedecaAkcija />
+  </section>
+
+  <section class="wrap blok">
+    <a class="dobrovoljno" href={site.dobrovoljno} rel="noopener">
+      <div>
+        <p class="nadnaslov">Акције помоћи · dobrovoljno.ba</p>
+        <h2>Коме је помоћ потребна сада</h2>
+        <p class="sivo">Хуманитарне акције за појединце и породице из Бање Луке објављујемо на порталу dobrovoljno.ba, гдје можеш видјети колико је прикупљено и помоћи директно.</p>
+      </div>
+      <span class="btn btn-tamna">Погледај акције</span>
+    </a>
+  </section>
+
+  {stavke.length > 0 && (
+    <section class="brojke">
+      <div class="wrap">
+        <h2>У {statistika.godina}. години у Бањој Луци</h2>
+        <div class="brojke-grid">
+          {stavke.map((s) => (
+            <div class="broj"><div>{s.vrijednost}</div><span>{s.opis}</span></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap blok ko-smo">
+    <div class="ko-smo-panel" aria-hidden="true">
+      <span class="godina">{site.osnovan}</span>
+      <span>година оснивања</span>
+      <span class="godina">7</span>
+      <span>комисија и мрежа мјесних организација</span>
+    </div>
+    <div>
+      <p class="nadnaslov">Ко смо</p>
+      <h2>Најбројнија хуманитарна организација у Бањој Луци</h2>
+      <p class="sivo">Дио смо Црвеног крста Републике Српске и Друштва Црвеног крста/крижа БиХ, а дјелујемо по Закону о положају и овлаштењима Црвеног крста Републике Српске. Уз нашу стручну службу, све активности реализују волонтери у мјесним и основним организацијама: од давалаштва крви и социјалне помоћи до подмлатка и Службе тражења.</p>
+      <p class="sivo">Рад финансирамо из чланарине ({site.clanarina.mladi} за младе, {site.clanarina.odrasli} за одрасле), донација грађана и фирми. Планове и извјештаје о раду објављујемо у одјељку Документи.</p>
+      <div class="dugmad">
+        <a href="/ko-smo/sta-radimo" class="btn btn-okvir">Шта радимо</a>
+        <a href="/ko-smo/dokumenti" class="btn btn-okvir">Планови и извјештаји</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap blok">
+    <div class="naslov-red">
+      <h2>Вијести</h2>
+      <a href="/vijesti" class="strelica">Све вијести</a>
+    </div>
+    <DrustveneMreze broj={3} />
+  </section>
+
+  {donatori.donatori.length > 0 && (
+    <section class="wrap blok">
+      <h2 class="mali-naslov">Ко помаже наш рад</h2>
+      <p class="sivo">Хвала фирмама и организацијама које подржавају наше акције.</p>
+      <div class="donatori">
+        {donatori.donatori.map((d) => (
+          <a href={d.link || undefined} class="donator" rel="noopener">
+            {d.logo ? <img src={d.logo} alt={d.naziv} loading="lazy" /> : <span>{d.naziv}</span>}
+          </a>
+        ))}
+      </div>
+      <a href="/zelim-pomoci/firme" class="strelica">Постаните партнер</a>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .hero { position: relative; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; background: #3a3f45; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .hero-sjena { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,22,25,.82) 0%, rgba(20,22,25,.5) 55%, rgba(20,22,25,.15) 100%); }
+  .hero-tekst { position: relative; width: 100%; padding-top: 80px; padding-bottom: 112px; color: #fff; }
+  .hero-nad { margin: 0 0 12px; font-weight: 600; letter-spacing: .06em; font-size: 14px; text-transform: uppercase; color: #ffd7d4; }
+  .hero h1 { max-width: 680px; font-size: clamp(38px, 6vw, 60px); line-height: 1.05; font-weight: 800; }
+  .hero-uvod { margin: 20px 0 32px; max-width: 560px; font-size: 20px; line-height: 1.5; color: #eef0f2; }
+  .dugmad { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .kartice { margin-top: -56px; position: relative; }
+  .akcija { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .akcija h2 { font-size: 22px; }
+  .akcija p { margin: 0; flex-grow: 1; font-size: 16px; }
+  .ikona { width: 48px; height: 48px; border-radius: 12px; background: var(--crvena-svijetla); display: flex; align-items: center; justify-content: center; }
+
+  .blok { margin-top: 88px; }
+  .naslov-red { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 24px; }
+  .blok h2, .naslov-red h2 { font-size: clamp(28px, 3.4vw, 34px); }
+
+  .dobrovoljno { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; text-decoration: none; border: 1px solid var(--linija); border-radius: 20px; padding: 36px 40px; }
+  .dobrovoljno > div { flex: 1 1 480px; }
+  .dobrovoljno h2 { margin-bottom: 12px; }
+  .dobrovoljno p:last-child { margin: 0; }
+  .dobrovoljno:hover { border-color: var(--tekst); color: inherit; }
+
+  .brojke { margin-top: 96px; background: var(--tekst); color: #fff; padding: 64px 0; }
+  .brojke h2 { font-size: 30px; margin-bottom: 36px; }
+  .brojke-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+  .broj { border-top: 2px solid var(--crvena); padding-top: 16px; }
+  .broj div { font-size: 44px; font-weight: 800; }
+  .broj span { color: #c9cdd2; }
+
+  .ko-smo { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .ko-smo > * { flex: 1 1 400px; min-width: 0; }
+  .ko-smo-panel { background: var(--pozadina-2); border-radius: 20px; padding: 48px; display: grid; grid-template-columns: auto 1fr; gap: 20px 24px; align-items: center; }
+  .ko-smo-panel .godina { font-size: clamp(48px, 7vw, 80px); font-weight: 800; color: var(--crvena); line-height: 1; }
+  .ko-smo-panel span:not(.godina) { color: var(--tekst-2); font-size: 18px; }
+  .ko-smo h2 { margin-bottom: 16px; }
+
+  .mali-naslov { font-size: 28px !important; margin-bottom: 8px; }
+  .donatori { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 24px 0; }
+  .donator { height: 88px; border: 1px solid var(--linija); border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 12px; text-decoration: none; text-align: center; }
+  .donator img { max-height: 60px; width: auto; }
+</style>

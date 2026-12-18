@@ -1,0 +1,14 @@
+# Стare адресе са WordPress сајта → нове стране (Cloudflare Pages)
+/about-us/                     /ko-smo                     301
+/about-us/istorijat/           /ko-smo/istorijat           301
+/organizovanost/               /ko-smo/organizacija        301
+/dokumenti/                    /ko-smo/dokumenti           301
+/linkovi/                      /kontakt                    301
+/contact/                      /kontakt                    301
+/blog/kako-kontaktirati-crveni-krst/   /kontakt            301
+/blog/kako-pomoci-rad-crvenog-krsta/   /zelim-pomoci       301
+/blog/kako-postati-clan-ili-aktivista/ /zelim-pomoci/clanstvo 301
+/blog/ko-pomaze-rad-crvenog-krsta/     /zelim-pomoci/firme 301
+/blog/*                        /vijesti                    301
+/portfolio-item/*              /vijesti                    301
+/feed/                         /                           301
